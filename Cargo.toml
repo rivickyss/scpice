@@ -1,0 +1,44 @@
+[package]
+name = "scpice"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight standalone Rust rebuild of Spicetify CLI with Spotify desktop launcher and auto-update"
+license = "LGPL-2.1-only"
+default-run = "scpice"
+
+[[bin]]
+name = "scpice"
+path = "src/main.rs"
+
+[[bin]]
+name = "scpice-app"
+path = "src/bin/scpice-app.rs"
+
+[dependencies]
+aho-corasick = "1"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+walkdir = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
