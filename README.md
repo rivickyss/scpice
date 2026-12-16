@@ -2,6 +2,10 @@
 
 Rebuild standalone **Rust** dari [spicetify/cli](https://github.com/spicetify/cli) untuk Windows, lengkap dengan launcher tanpa jendela CMD, panel kontrol native, auto-update Spotify & aset `spicetify/cli`, serta bootstrapper installer resmi Spotify.
 
+## Download
+
+Ambil paket siap pakai (`scpice-v0.1.0-windows-x64.zip` atau `.rar`) di tab **Releases**, lalu ekstrak ke satu folder dan jalankan `scpice-app.exe`.
+
 ## File Utama
 
 | File | Fungsi |
